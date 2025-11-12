@@ -1,0 +1,251 @@
+/**
+ * Glass Morphism Components
+ * Reusable frosted glass UI components
+ */
+
+/* === Glass Card === */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  padding: var(--spacing-lg);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--primary-cyan);
+  box-shadow: var(--glass-shadow), var(--glow-cyan);
+  transform: translateY(-5px);
+}
+
+.glass-card:hover::before {
+  left: 100%;
+}
+
+/* === Glass Button === */
+.glass-btn {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.glass-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(0, 212, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.glass-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.glass-btn:hover {
+  border-color: var(--primary-cyan);
+  box-shadow: var(--glow-cyan);
+  transform: scale(1.05);
+}
+
+.glass-btn:active {
+  transform: scale(0.98);
+}
+
+.glass-btn-primary {
+  background: linear-gradient(135deg, var(--primary-cyan), var(--secondary-blue));
+  border: none;
+  box-shadow: var(--glow-cyan);
+}
+
+.glass-btn-primary:hover {
+  box-shadow: var(--glow-strong);
+}
+
+/* === Glass Input === */
+.glass-input {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  width: 100%;
+  transition: all var(--transition-normal);
+}
+
+.glass-input::placeholder {
+  color: var(--text-muted);
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--primary-cyan);
+  box-shadow: var(--glow-cyan);
+  background: var(--glass-bg-hover);
+}
+
+/* === Glass Panel === */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow);
+  padding: var(--spacing-xl);
+  position: relative;
+}
+
+.glass-panel::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    135deg,
+    var(--holographic-1),
+    var(--holographic-2),
+    var(--holographic-3),
+    var(--holographic-1)
+  );
+  border-radius: var(--radius-xl);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  background-size: 200% 200%;
+  animation: holographic-shift 3s ease infinite;
+}
+
+.glass-panel:hover::after {
+  opacity: 0.3;
+}
+
+@keyframes holographic-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* === Holographic Border === */
+.holographic-border {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    var(--holographic-1),
+    var(--holographic-2),
+    var(--holographic-3),
+    var(--holographic-1)
+  );
+  background-size: 200% 200%;
+  animation: holographic-shift 3s ease infinite;
+}
+
+.holographic-border > * {
+  background: var(--bg-dark);
+  border-radius: calc(var(--radius-lg) - 2px);
+  padding: var(--spacing-lg);
+}
+
+/* === Neon Divider === */
+.neon-divider {
+  height: 2px;
+  width: 100px;
+  margin: var(--spacing-md) auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--primary-cyan),
+    var(--secondary-blue),
+    var(--primary-cyan),
+    transparent
+  );
+  box-shadow: var(--glow-cyan);
+  border-radius: 2px;
+}
+
+/* === Glowing Icon === */
+.glow-icon {
+  filter: drop-shadow(var(--glow-cyan));
+  transition: all var(--transition-normal);
+}
+
+.glow-icon:hover {
+  filter: drop-shadow(var(--glow-strong));
+  transform: scale(1.1);
+}
+
+/* === Loading Spinner === */
+.glass-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--glass-border);
+  border-top-color: var(--primary-cyan);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* === Badge === */
+.glass-badge {
+  display: inline-block;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary-cyan);
+  box-shadow: var(--glow-cyan);
+}
+

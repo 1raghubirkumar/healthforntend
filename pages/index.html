@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Sync - Care that connects</title>
+  
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/glass-components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- Three.js Background -->
+  <div id="three-background" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></div>
+
+  <!-- Navigation -->
+  <nav class="glass-card" style="position: fixed; top: 20px; left: 20px; right: 20px; z-index: 1000; padding: var(--spacing-md); display: flex; align-items: center; justify-content: space-between; backdrop-filter: blur(20px);">
+    <div class="flex items-center gap-4">
+      <a href="index.html" class="text-gradient glow-text" style="font-size: 1.5rem; font-weight: 700; text-decoration: none;">
+        Health Sync
+      </a>
+    </div>
+    
+    <div class="flex items-center gap-4">
+      <a href="#about" class="glass-badge">About</a>
+      <a href="#features" class="glass-badge">Features</a>
+      <a href="login.html" class="glass-badge" id="nav-login">Login</a>
+      <a href="register-patient.html" class="glass-btn glass-btn-primary" style="padding: var(--spacing-xs) var(--spacing-md); font-size: 0.875rem;" id="nav-register">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="page-transition" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--spacing-xl) var(--spacing-lg); padding-top: 120px;">
+    <div class="container text-center">
+      <h1 class="text-gradient glow-text mb-4 stagger-children" style="font-size: 4rem; line-height: 1.1;">
+        Health Sync
+      </h1>
+      <div class="neon-divider mb-4"></div>
+      <p class="text-xl mb-8 stagger-children" style="font-size: 1.5rem; color: var(--text-secondary); max-width: 800px; margin-left: auto; margin-right: auto;">
+        Care that connects — A unified healthcare platform connecting patients, doctors, and hospitals
+      </p>
+      
+      <div class="flex items-center justify-center gap-4 flex-wrap stagger-children">
+        <a href="register-patient.html" class="glass-btn glass-btn-primary" style="padding: var(--spacing-md) var(--spacing-xl); font-size: 1.1rem;">
+          Register as Patient
+        </a>
+        <a href="register-doctor.html" class="glass-btn" style="padding: var(--spacing-md) var(--spacing-xl); font-size: 1.1rem;">
+          Register as Doctor
+        </a>
+        <a href="register-hospital.html" class="glass-btn" style="padding: var(--spacing-md) var(--spacing-xl); font-size: 1.1rem;">
+          Register as Hospital
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="page-transition" style="padding: var(--spacing-xl) var(--spacing-lg);">
+    <div class="container">
+      <h2 class="text-center text-gradient glow-text mb-4" style="font-size: 3rem;">For Everyone</h2>
+      <div class="neon-divider mb-8"></div>
+      
+      <div class="grid grid-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-lg);">
+        <!-- Patient Card -->
+        <div class="glass-card hover-lift stagger-children">
+          <div class="glow-icon mb-4" style="font-size: 4rem; text-align: center;">👤</div>
+          <h3 class="text-center glow-text mb-3">For Patients</h3>
+          <p class="text-center text-muted mb-4">
+            Book appointments, access medical records, view digital prescriptions, and receive smart reminders.
+          </p>
+          <div class="text-center">
+            <a href="register-patient.html" class="glass-btn glass-btn-primary">Get Started</a>
+          </div>
+        </div>
+
+        <!-- Doctor Card -->
+        <div class="glass-card hover-lift stagger-children">
+          <div class="glow-icon mb-4" style="font-size: 4rem; text-align: center;">⚕️</div>
+          <h3 class="text-center glow-text mb-3">For Doctors</h3>
+          <p class="text-center text-muted mb-4">
+            Manage your schedule, collaborate on patient care, and securely create prescriptions with QR verification.
+          </p>
+          <div class="text-center">
+            <a href="register-doctor.html" class="glass-btn glass-btn-primary">Get Started</a>
+          </div>
+        </div>
+
+        <!-- Hospital Card -->
+        <div class="glass-card hover-lift stagger-children">
+          <div class="glow-icon mb-4" style="font-size: 4rem; text-align: center;">🏥</div>
+          <h3 class="text-center glow-text mb-3">For Hospitals</h3>
+          <p class="text-center text-muted mb-4">
+            Oversee departments, verify providers, streamline records access, and view appointment capacity in real-time.
+          </p>
+          <div class="text-center">
+            <a href="register-hospital.html" class="glass-btn glass-btn-primary">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="page-transition" style="padding: var(--spacing-xl) var(--spacing-lg); background: rgba(0, 0, 0, 0.2);">
+    <div class="container">
+      <h2 class="text-center text-gradient glow-text mb-4" style="font-size: 3rem;">How It Works</h2>
+      <div class="neon-divider mb-8"></div>
+      
+      <div class="grid grid-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg);">
+        <div class="glass-card hover-lift stagger-children text-center">
+          <div class="glass-badge mb-3" style="display: inline-block; font-size: 1.5rem; padding: var(--spacing-sm) var(--spacing-md);">1</div>
+          <h3 class="glow-text mb-2">Create Account</h3>
+          <p class="text-muted">Register as patient, doctor, or hospital</p>
+        </div>
+        
+        <div class="glass-card hover-lift stagger-children text-center">
+          <div class="glass-badge mb-3" style="display: inline-block; font-size: 1.5rem; padding: var(--spacing-sm) var(--spacing-md);">2</div>
+          <h3 class="glow-text mb-2">Set Up Profile</h3>
+          <p class="text-muted">Add essential details and preferences</p>
+        </div>
+        
+        <div class="glass-card hover-lift stagger-children text-center">
+          <div class="glass-badge mb-3" style="display: inline-block; font-size: 1.5rem; padding: var(--spacing-sm) var(--spacing-md);">3</div>
+          <h3 class="glow-text mb-2">Connect & Coordinate</h3>
+          <p class="text-muted">Book visits, manage schedules securely</p>
+        </div>
+        
+        <div class="glass-card hover-lift stagger-children text-center">
+          <div class="glass-badge mb-3" style="display: inline-block; font-size: 1.5rem; padding: var(--spacing-sm) var(--spacing-md);">4</div>
+          <h3 class="glow-text mb-2">Stay Informed</h3>
+          <p class="text-muted">Receive reminders and updates</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="page-transition" style="padding: var(--spacing-xl) var(--spacing-lg);">
+    <div class="container">
+      <div class="grid grid-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: var(--spacing-xl);">
+        <div class="glass-panel stagger-children">
+          <h2 class="glow-text mb-4">About Health Sync</h2>
+          <p class="text-muted mb-4">
+            Health Sync is a modern healthcare coordination platform designed to unify the patient journey—from booking to prescriptions, records, and telemedicine.
+          </p>
+          <p class="text-muted mb-4">
+            Our architecture prioritizes security and privacy with role-based access, encrypted communication, and strong auditability.
+          </p>
+          <ul class="space-y-2" style="list-style: none; padding: 0;">
+            <li class="flex items-center gap-2">
+              <span class="glow-icon">✓</span>
+              <span>Role-specific dashboards</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="glow-icon">✓</span>
+              <span>Secure records and prescriptions</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="glow-icon">✓</span>
+              <span>Smart appointment recommendations</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="glow-icon">✓</span>
+              <span>Real-time notifications</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="glass-panel stagger-children">
+          <h2 class="glow-text mb-4">Our Mission</h2>
+          <p class="text-muted mb-4">
+            We believe that quality healthcare should be accessible to everyone. Our mission is to bridge gaps in access, reduce friction in care delivery, and empower both patients and providers.
+          </p>
+          <div class="grid grid-2" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md);">
+            <div class="glass-card" style="padding: var(--spacing-md);">
+              <h4 class="glow-text mb-2">Accessible</h4>
+              <p class="text-sm text-muted">WCAG-compliant UI, keyboard navigation, mobile-first</p>
+            </div>
+            <div class="glass-card" style="padding: var(--spacing-md);">
+              <h4 class="glow-text mb-2">Secure</h4>
+              <p class="text-sm text-muted">Role-based controls, encrypted data, audit trails</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="page-transition" style="padding: var(--spacing-xl) var(--spacing-lg);">
+    <div class="container">
+      <div class="glass-panel text-center stagger-children" style="max-width: 800px; margin: 0 auto;">
+        <h2 class="glow-text mb-4">Join Health Sync Today</h2>
+        <p class="text-muted mb-6" style="font-size: 1.2rem;">
+          Experience streamlined, secure, and connected healthcare
+        </p>
+        <div class="flex items-center justify-center gap-4 flex-wrap">
+          <a href="register-patient.html" class="glass-btn glass-btn-primary" style="padding: var(--spacing-md) var(--spacing-xl); font-size: 1.1rem;">
+            Get Started
+          </a>
+          <a href="login.html" class="glass-btn" style="padding: var(--spacing-md) var(--spacing-xl); font-size: 1.1rem;">
+            Sign In
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="glass-card" style="margin: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg); padding: var(--spacing-lg); text-align: center;">
+    <p class="text-muted mb-2">© 2024 Health Sync. All rights reserved.</p>
+    <div class="flex items-center justify-center gap-4 flex-wrap">
+      <a href="about.html" class="text-sm" style="color: var(--text-muted);">About</a>
+      <a href="privacy.html" class="text-sm" style="color: var(--text-muted);">Privacy</a>
+      <a href="terms.html" class="text-sm" style="color: var(--text-muted);">Terms</a>
+      <a href="contact.html" class="text-sm" style="color: var(--text-muted);">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // Set API base URL
+    window.API_BASE_URL = window.API_BASE_URL || 'http://localhost:4000/api/v1';
+  </script>
+  <script src="../assets/js/three-background.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    // Update nav based on auth
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = window.auth?.getCurrentUser();
+      const navLogin = document.getElementById('nav-login');
+      const navRegister = document.getElementById('nav-register');
+      
+      if (user) {
+        if (navLogin) {
+          navLogin.textContent = 'Dashboard';
+          navLogin.href = `${user.role}/dashboard.html`;
+        }
+        if (navRegister) {
+          navRegister.textContent = 'Logout';
+          navRegister.href = '#';
+          navRegister.setAttribute('data-logout', 'true');
+          navRegister.addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+              await window.auth.logout();
+            }
+          });
+        }
+      }
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    });
+  </script>
+
+  <style>
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .text-center { text-align: center; }
+    .mb-2 { margin-bottom: var(--spacing-sm); }
+    .mb-3 { margin-bottom: var(--spacing-md); }
+    .mb-4 { margin-bottom: var(--spacing-lg); }
+    .mb-6 { margin-bottom: var(--spacing-xl); }
+    .mb-8 { margin-bottom: calc(var(--spacing-xl) * 1.5); }
+    .gap-2 { gap: var(--spacing-sm); }
+    .gap-4 { gap: var(--spacing-lg); }
+    .flex-wrap { flex-wrap: wrap; }
+    .text-xl { font-size: 1.5rem; }
+    .text-sm { font-size: 0.875rem; }
+    .space-y-2 > * + * { margin-top: var(--spacing-sm); }
+  </style>
+</body>
+</html>
+

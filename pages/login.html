@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Health Sync</title>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/glass-components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- Three.js Background -->
+  <div id="three-background" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></div>
+
+  <!-- Main Content -->
+  <div class="container" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--spacing-lg);">
+    <div class="glass-panel scale-in" style="max-width: 450px; width: 100%;">
+      <!-- Header -->
+      <div class="text-center mb-4">
+        <h1 class="text-gradient glow-text mb-2">Health Sync</h1>
+        <p class="text-muted">Sign in to your account</p>
+      </div>
+
+      <!-- Role Selector -->
+      <div class="glass-card mb-4" style="padding: var(--spacing-sm); display: flex; gap: var(--spacing-xs);">
+        <button 
+          id="btn-patient" 
+          class="glass-btn flex-1 role-btn active"
+          data-role="patient"
+          style="font-size: 0.875rem; padding: var(--spacing-xs) var(--spacing-sm);"
+        >
+          Patient
+        </button>
+        <button 
+          id="btn-doctor" 
+          class="glass-btn flex-1 role-btn"
+          data-role="doctor"
+          style="font-size: 0.875rem; padding: var(--spacing-xs) var(--spacing-sm);"
+        >
+          Doctor
+        </button>
+        <button 
+          id="btn-hospital" 
+          class="glass-btn flex-1 role-btn"
+          data-role="hospital"
+          style="font-size: 0.875rem; padding: var(--spacing-xs) var(--spacing-sm);"
+        >
+          Hospital
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="stagger-children">
+        <div class="mb-4">
+          <label for="email" class="block mb-2 text-sm font-medium" style="color: var(--text-secondary);">
+            Email Address
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="glass-input"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+          <span class="error-message" style="display: none; color: #ff6b6b; font-size: 0.875rem; margin-top: 0.25rem;"></span>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="block mb-2 text-sm font-medium" style="color: var(--text-secondary);">
+            Password
+          </label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="glass-input"
+            placeholder="••••••••"
+            required
+            autocomplete="current-password"
+          />
+          <span class="error-message" style="display: none; color: #ff6b6b; font-size: 0.875rem; margin-top: 0.25rem;"></span>
+        </div>
+
+        <div class="mb-4 flex items-center justify-between">
+          <label class="flex items-center" style="color: var(--text-secondary); font-size: 0.875rem;">
+            <input type="checkbox" class="mr-2" style="accent-color: var(--primary-cyan);">
+            Remember me
+          </label>
+          <a href="forgot-password.html" class="text-sm" style="color: var(--primary-cyan);">Forgot password?</a>
+        </div>
+
+        <button 
+          type="submit" 
+          class="glass-btn glass-btn-primary w-full mb-4 ripple"
+          style="padding: var(--spacing-md); font-size: 1rem;"
+        >
+          <span id="btn-text">Sign In</span>
+          <span id="btn-loading" style="display: none;">
+            <span class="glass-spinner" style="display: inline-block; width: 20px; height: 20px; border-width: 2px; margin-right: 0.5rem;"></span>
+            Signing in...
+          </span>
+        </button>
+      </form>
+
+      <!-- Register Links -->
+      <div class="text-center">
+        <p class="text-sm mb-2" style="color: var(--text-muted);">
+          Don't have an account?
+        </p>
+        <div class="flex gap-2 justify-center flex-wrap">
+          <a href="register-patient.html" class="text-sm glass-badge">Register as Patient</a>
+          <a href="register-doctor.html" class="text-sm glass-badge">Register as Doctor</a>
+          <a href="register-hospital.html" class="text-sm glass-badge">Register as Hospital</a>
+        </div>
+      </div>
+
+      <!-- Back to Home -->
+      <div class="text-center mt-4">
+        <a href="../pages/index.html" class="text-sm" style="color: var(--text-muted);">
+          ← Back to Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Set API base URL
+    window.API_BASE_URL = window.API_BASE_URL || 'http://localhost:4000/api/v1';
+  </script>
+  <script src="../assets/js/three-background.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script>
+    // Role selector
+    const roleButtons = document.querySelectorAll('.role-btn');
+    const currentRole = new URLSearchParams(window.location.search).get('role') || 'patient';
+
+    roleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        roleButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+
+      if (btn.dataset.role === currentRole) {
+        btn.classList.add('active');
+      }
+    });
+
+    // Form submission
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btnText = document.getElementById('btn-text');
+      const btnLoading = document.getElementById('btn-loading');
+      const activeRole = document.querySelector('.role-btn.active').dataset.role;
+
+      // Show loading
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'inline';
+
+      const email = form.email.value;
+      const password = form.password.value;
+
+      try {
+        // This will be handled by auth.js
+        await window.auth.login(email, password, activeRole);
+        // Redirect will happen in auth.js
+      } catch (error) {
+        // Show error
+        const errorSpan = form.querySelector('.error-message');
+        errorSpan.textContent = error.message || 'Login failed';
+        errorSpan.style.display = 'block';
+        
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+      }
+    });
+  </script>
+
+  <style>
+    .flex { display: flex; }
+    .flex-1 { flex: 1; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: var(--spacing-sm); }
+    .flex-wrap { flex-wrap: wrap; }
+    .w-full { width: 100%; }
+    .mb-2 { margin-bottom: var(--spacing-sm); }
+    .mb-4 { margin-bottom: var(--spacing-lg); }
+    .mt-4 { margin-top: var(--spacing-lg); }
+    .mr-2 { margin-right: var(--spacing-sm); }
+    .block { display: block; }
+    .text-sm { font-size: 0.875rem; }
+    .role-btn.active {
+      background: linear-gradient(135deg, var(--primary-cyan), var(--secondary-blue));
+      border-color: var(--primary-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+  </style>
+</body>
+</html>
+

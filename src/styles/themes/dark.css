@@ -1,0 +1,11 @@
+/* Dark Theme */
+[data-theme="dark"] {
+  --color-background: #111827;
+  --color-card: #1f2937;
+  --color-input: #374151;
+  --color-text: #f9fafb;
+  --color-text-secondary: #d1d5db;
+  --color-text-muted: #9ca3af;
+  --color-border: #374151;
+  --color-border-hover: #4b5563;
+}

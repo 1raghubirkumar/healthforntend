@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard - Health Sync</title>
+  
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+  <link rel="stylesheet" href="../../assets/css/glass-components.css">
+  <link rel="stylesheet" href="../../assets/css/animations.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="three-background" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></div>
+
+  <!-- Sidebar -->
+  <aside class="glass-card sidebar" style="position: fixed; left: 20px; top: 100px; width: 250px; padding: var(--spacing-lg); z-index: 999; max-height: calc(100vh - 140px); overflow-y: auto;">
+    <nav>
+      <div class="mb-4">
+        <div class="mb-4">
+          <div class="glow-icon" style="font-size: 2.5rem; text-align: center; margin-bottom: var(--spacing-sm);">⚕️</div>
+          <h3 id="user-name" class="text-center glow-text" style="font-size: 1.1rem; margin-bottom: var(--spacing-xs);">Doctor</h3>
+          <p id="user-specialization" class="text-center text-sm" style="color: var(--text-muted);">Specialization</p>
+        </div>
+        <h3 class="text-sm font-medium mb-2" style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Menu</h3>
+        <ul class="nav-list" style="list-style: none; padding: 0;">
+          <li class="mb-2">
+            <a href="dashboard.html" class="nav-link active" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast);">
+              <span>📊</span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="schedule.html" class="nav-link" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast);">
+              <span>📅</span>
+              <span>Schedule</span>
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="patients.html" class="nav-link" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast);">
+              <span>👥</span>
+              <span>Patients</span>
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="prescriptions.html" class="nav-link" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast);">
+              <span>💊</span>
+              <span>Prescriptions</span>
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="analytics.html" class="nav-link" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast);">
+              <span>📈</span>
+              <span>Analytics</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="mt-4 pt-4" style="border-top: 1px solid var(--glass-border);">
+        <a href="#" class="nav-link logout-btn" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast); color: #ff6b6b;">
+          <span>🚪</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main style="margin-left: 290px; padding: var(--spacing-xl) var(--spacing-lg); min-height: 100vh;">
+    <!-- Header -->
+    <div class="mb-6">
+      <h1 class="text-gradient glow-text mb-2">Doctor Dashboard</h1>
+      <p class="text-muted">Manage your practice and patient care</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-4 mb-6" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-lg);">
+      <div class="glass-card hover-lift stagger-children">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium" style="color: var(--text-secondary);">Today's Appointments</h3>
+          <span class="glow-icon">📅</span>
+        </div>
+        <p class="text-3xl font-bold glow-text" id="stat-today">0</p>
+      </div>
+
+      <div class="glass-card hover-lift stagger-children">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium" style="color: var(--text-secondary);">Total Patients</h3>
+          <span class="glow-icon">👥</span>
+        </div>
+        <p class="text-3xl font-bold glow-text" id="stat-patients">0</p>
+      </div>
+
+      <div class="glass-card hover-lift stagger-children">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium" style="color: var(--text-secondary);">Pending Prescriptions</h3>
+          <span class="glow-icon">💊</span>
+        </div>
+        <p class="text-3xl font-bold glow-text" id="stat-prescriptions">0</p>
+      </div>
+
+      <div class="glass-card hover-lift stagger-children">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-medium" style="color: var(--text-secondary);">Availability</h3>
+          <span class="glow-icon">⏰</span>
+        </div>
+        <p class="text-3xl font-bold glow-text" id="stat-availability">85%</p>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="glass-panel mb-6">
+      <h2 class="mb-4 glow-text">Quick Actions</h2>
+      <div class="grid grid-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md);">
+        <a href="schedule.html" class="glass-card hover-lift text-center" style="text-decoration: none; padding: var(--spacing-lg);">
+          <div class="glow-icon mb-2" style="font-size: 2.5rem;">📅</div>
+          <p class="font-medium">Manage Schedule</p>
+        </a>
+        <a href="prescriptions.html?action=create" class="glass-card hover-lift text-center" style="text-decoration: none; padding: var(--spacing-lg);">
+          <div class="glow-icon mb-2" style="font-size: 2.5rem;">💊</div>
+          <p class="font-medium">Create Prescription</p>
+        </a>
+        <a href="patients.html" class="glass-card hover-lift text-center" style="text-decoration: none; padding: var(--spacing-lg);">
+          <div class="glow-icon mb-2" style="font-size: 2.5rem;">👥</div>
+          <p class="font-medium">View Patients</p>
+        </a>
+        <a href="analytics.html" class="glass-card hover-lift text-center" style="text-decoration: none; padding: var(--spacing-lg);">
+          <div class="glow-icon mb-2" style="font-size: 2.5rem;">📈</div>
+          <p class="font-medium">View Analytics</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Today's Schedule -->
+    <div class="grid grid-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: var(--spacing-lg);">
+      <div class="glass-card">
+        <h3 class="mb-4 glow-text">Today's Schedule</h3>
+        <div id="schedule-list" class="space-y-3">
+          <div class="glass-card" style="padding: var(--spacing-md); background: var(--glass-bg-hover);">
+            <p class="text-muted">No appointments scheduled for today</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <h3 class="mb-4 glow-text">Recent Patients</h3>
+        <div id="patients-list" class="space-y-3">
+          <div class="glass-card" style="padding: var(--spacing-md); background: var(--glass-bg-hover);">
+            <p class="text-muted">No recent patients</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    window.API_BASE_URL = window.API_BASE_URL || 'http://localhost:4000/api/v1';
+  </script>
+  <script src="../../assets/js/three-background.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/utils.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = window.auth?.getCurrentUser();
+      if (!user || user.role !== 'doctor') {
+        window.location.href = '../../pages/login.html';
+        return;
+      }
+
+      document.getElementById('user-name').textContent = user.name || 'Doctor';
+      document.getElementById('user-specialization').textContent = user.credentials?.specialization || 'General Practice';
+
+      document.querySelector('.logout-btn').addEventListener('click', async (e) => {
+        e.preventDefault();
+        if (confirm('Are you sure you want to logout?')) {
+          await window.auth.logout();
+        }
+      });
+
+      loadDashboardData();
+    });
+
+    async function loadDashboardData() {
+      // Placeholder data
+      document.getElementById('stat-today').textContent = '5';
+      document.getElementById('stat-patients').textContent = '142';
+      document.getElementById('stat-prescriptions').textContent = '3';
+    }
+  </script>
+
+  <style>
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .text-center { text-align: center; }
+    .mb-2 { margin-bottom: var(--spacing-sm); }
+    .mb-4 { margin-bottom: var(--spacing-lg); }
+    .mb-6 { margin-bottom: var(--spacing-xl); }
+    .mt-4 { margin-top: var(--spacing-lg); }
+    .pt-4 { padding-top: var(--spacing-lg); }
+    .text-sm { font-size: 0.875rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .font-medium { font-weight: 500; }
+    .font-bold { font-weight: 700; }
+    .space-y-3 > * + * { margin-top: var(--spacing-md); }
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .nav-link:hover {
+      background: var(--glass-bg-hover);
+      color: var(--primary-cyan);
+      transform: translateX(5px);
+    }
+    .nav-link.active {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 102, 255, 0.2));
+      color: var(--primary-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+  </style>
+</body>
+</html>
+

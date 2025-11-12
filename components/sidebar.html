@@ -1,0 +1,98 @@
+<!-- Sidebar Navigation Component -->
+<aside class="glass-card sidebar" style="position: fixed; left: 20px; top: 100px; width: 250px; padding: var(--spacing-lg); z-index: 999;">
+  <nav>
+    <div class="mb-4">
+      <h3 class="text-sm font-medium mb-2" style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Menu</h3>
+      <ul class="nav-list" style="list-style: none; padding: 0;">
+        <li class="mb-2">
+          <a href="dashboard.html" class="nav-link active" data-page="dashboard" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast);">
+            <span>📊</span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="mb-2">
+          <a href="appointments.html" class="nav-link" data-page="appointments" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast);">
+            <span>📅</span>
+            <span>Appointments</span>
+          </a>
+        </li>
+        <li class="mb-2">
+          <a href="records.html" class="nav-link" data-page="records" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast);">
+            <span>📋</span>
+            <span>Medical Records</span>
+          </a>
+        </li>
+        <li class="mb-2">
+          <a href="prescriptions.html" class="nav-link" data-page="prescriptions" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast);">
+            <span>💊</span>
+            <span>Prescriptions</span>
+          </a>
+        </li>
+        <li class="mb-2">
+          <a href="notifications.html" class="nav-link" data-page="notifications" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast);">
+            <span>🔔</span>
+            <span>Notifications</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="mt-4 pt-4" style="border-top: 1px solid var(--glass-border);">
+      <a href="../pages/login.html" class="nav-link" data-logout="true" style="display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); transition: all var(--transition-fast); color: #ff6b6b;">
+        <span>🚪</span>
+        <span>Logout</span>
+      </a>
+    </div>
+  </nav>
+</aside>
+
+<script>
+  // Sidebar navigation active state
+  document.addEventListener('DOMContentLoaded', () => {
+    const currentPage = window.location.pathname.split('/').pop().replace('.html', '');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    navLinks.forEach(link => {
+      const linkPage = link.getAttribute('data-page');
+      if (linkPage === currentPage) {
+        link.classList.add('active');
+      }
+      
+      link.addEventListener('click', (e) => {
+        if (link.getAttribute('data-logout')) {
+          e.preventDefault();
+          if (confirm('Are you sure you want to logout?')) {
+            window.auth.logout();
+          }
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  
+  .nav-link:hover {
+    background: var(--glass-bg-hover);
+    color: var(--primary-cyan);
+    transform: translateX(5px);
+  }
+  
+  .nav-link.active {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 102, 255, 0.2));
+    color: var(--primary-cyan);
+    box-shadow: var(--glow-cyan);
+  }
+  
+  .mb-2 { margin-bottom: var(--spacing-sm); }
+  .mb-4 { margin-bottom: var(--spacing-lg); }
+  .mt-4 { margin-top: var(--spacing-lg); }
+  .pt-4 { padding-top: var(--spacing-lg); }
+  .text-sm { font-size: 0.875rem; }
+  .font-medium { font-weight: 500; }
+</style>
+

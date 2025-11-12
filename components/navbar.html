@@ -1,0 +1,43 @@
+<!-- Navigation Bar Component -->
+<nav class="glass-card" style="position: fixed; top: 20px; left: 20px; right: 20px; z-index: 1000; padding: var(--spacing-md); display: flex; align-items: center; justify-content: space-between; backdrop-filter: blur(20px);">
+  <div class="flex items-center gap-4">
+    <a href="index.html" class="text-gradient glow-text" style="font-size: 1.5rem; font-weight: 700; text-decoration: none;">
+      Health Sync
+    </a>
+  </div>
+  
+  <div class="flex items-center gap-4">
+    <a href="index.html" class="glass-badge">Home</a>
+    <a href="about.html" class="glass-badge">About</a>
+    <a href="login.html" class="glass-badge" id="nav-login">Login</a>
+    <a href="register-patient.html" class="glass-btn glass-btn-primary" style="padding: var(--spacing-xs) var(--spacing-md); font-size: 0.875rem;" id="nav-register">Get Started</a>
+  </div>
+</nav>
+
+<script>
+  // Update nav based on auth state
+  document.addEventListener('DOMContentLoaded', () => {
+    const user = window.auth?.getCurrentUser();
+    const navLogin = document.getElementById('nav-login');
+    const navRegister = document.getElementById('nav-register');
+    
+    if (user) {
+      if (navLogin) {
+        navLogin.textContent = 'Dashboard';
+        navLogin.href = `${user.role}/dashboard.html`;
+      }
+      if (navRegister) {
+        navRegister.textContent = 'Logout';
+        navRegister.href = '#';
+        navRegister.setAttribute('data-logout', 'true');
+      }
+    }
+  });
+</script>
+
+<style>
+  .flex { display: flex; }
+  .items-center { align-items: center; }
+  .gap-4 { gap: var(--spacing-lg); }
+</style>
+

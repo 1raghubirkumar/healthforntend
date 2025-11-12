@@ -1,0 +1,278 @@
+/**
+ * Health Sync - Premium Futuristic Glass Theme
+ * Enhanced Design System with Better Visual Hierarchy
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* === Enhanced Color Palette === */
+  --primary-cyan: #06D6A0;
+  --primary-cyan-dark: #059B73;
+  --primary-cyan-light: #4ECDC4;
+
+  --secondary-blue: #118AB2;
+  --secondary-blue-dark: #0D6B8A;
+  --secondary-blue-light: #4A90E2;
+
+  --accent-purple: #7209B7;
+  --accent-purple-dark: #5A0A8F;
+  --accent-purple-light: #9B5DE5;
+
+  --accent-pink: #F72585;
+  --accent-teal: #00F5D4;
+
+  --holographic-1: #06D6A0;
+  --holographic-2: #118AB2;
+  --holographic-3: #7209B7;
+  --holographic-4: #F72585;
+
+  /* === Futuristic Glow Effects === */
+  --glow-cyan: 0 0 20px rgba(6, 214, 160, 0.6), 0 0 40px rgba(6, 214, 160, 0.3);
+  --glow-blue: 0 0 20px rgba(17, 138, 178, 0.6), 0 0 40px rgba(17, 138, 178, 0.3);
+  --glow-purple: 0 0 20px rgba(114, 9, 183, 0.6), 0 0 40px rgba(114, 9, 183, 0.3);
+  --glow-green: 0 0 20px rgba(0, 245, 212, 0.6), 0 0 40px rgba(0, 245, 212, 0.3);
+  --glow-pink: 0 0 20px rgba(247, 37, 133, 0.6), 0 0 40px rgba(247, 37, 133, 0.3);
+  --glow-strong: 0 0 30px rgba(6, 214, 160, 0.8), 0 0 60px rgba(6, 214, 160, 0.5);
+  
+  /* === Enhanced Glass Effects === */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bg-hover: rgba(255, 255, 255, 0.12);
+  --glass-bg-active: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-border-hover: rgba(6, 214, 160, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  --glass-shadow-hover: 0 12px 48px 0 rgba(6, 214, 160, 0.3);
+  
+  /* === Enhanced Neon Glows === */
+  --glow-cyan: 0 0 20px rgba(0, 229, 255, 0.6), 0 0 40px rgba(0, 229, 255, 0.3);
+  --glow-blue: 0 0 20px rgba(41, 121, 255, 0.6), 0 0 40px rgba(41, 121, 255, 0.3);
+  --glow-purple: 0 0 20px rgba(124, 77, 255, 0.6), 0 0 40px rgba(124, 77, 255, 0.3);
+  --glow-strong: 0 0 30px rgba(0, 229, 255, 0.8), 0 0 60px rgba(0, 229, 255, 0.5);
+  --glow-text: 0 0 10px rgba(6, 214, 160, 0.8);
+  
+  /* === Enhanced Background === */
+  --bg-dark: #0A0E27;
+  --bg-darker: #050815;
+  --bg-gradient: linear-gradient(135deg, #0A0E27 0%, #1a1f3a 30%, #2d1b3d 60%, #1a1f3a 100%);
+  --bg-gradient-overlay: radial-gradient(circle at 20% 50%, rgba(6, 214, 160, 0.1) 0%, transparent 50%),
+                          radial-gradient(circle at 80% 50%, rgba(114, 9, 183, 0.1) 0%, transparent 50%);
+  
+  /* === Enhanced Text Colors === */
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.75);
+  --text-disabled: rgba(255, 255, 255, 0.5);
+  
+  /* === Spacing === */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-2xl: 4rem;
+  
+  /* === Border Radius === */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  
+  /* === Transitions === */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* === Typography === */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Orbitron', 'Inter', sans-serif;
+  
+  /* === Z-Index Layers === */
+  --z-background: -1;
+  --z-base: 1;
+  --z-overlay: 10;
+  --z-modal: 100;
+  --z-tooltip: 1000;
+}
+
+/* === Base Styles === */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--bg-gradient-overlay);
+  pointer-events: none;
+  z-index: var(--z-background);
+}
+
+/* === Enhanced Typography === */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-md);
+  letter-spacing: -0.02em;
+}
+
+h1 { 
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  background: linear-gradient(135deg, var(--primary-cyan), var(--secondary-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 { 
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--text-primary);
+}
+
+h3 { 
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--text-primary);
+}
+
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+p {
+  line-height: 1.7;
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--primary-cyan);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-cyan);
+  transition: width var(--transition-normal);
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+a:hover {
+  color: var(--primary-cyan-light);
+  text-shadow: var(--glow-text);
+}
+
+/* === Utility Classes === */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary-cyan), var(--secondary-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(6, 214, 160, 0.5));
+}
+
+.glow-text {
+  text-shadow: var(--glow-text);
+  color: var(--primary-cyan);
+}
+
+/* === Scrollbar Styling === */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-cyan), var(--secondary-blue));
+  border-radius: 6px;
+  border: 2px solid var(--bg-darker);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--primary-cyan-light), var(--secondary-blue-light));
+  box-shadow: var(--glow-cyan);
+}
+
+/* === Futuristic Text Gradients === */
+.text-gradient-cyan {
+  background: linear-gradient(135deg, var(--primary-cyan), var(--primary-cyan-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, var(--secondary-blue), var(--secondary-blue-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-purple-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-green {
+  background: linear-gradient(135deg, var(--accent-teal), var(--primary-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-pink {
+  background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === Glow Shadow Classes === */
+.shadow-cyan-glow {
+  box-shadow: var(--glow-cyan);
+}
+
+.shadow-blue-glow {
+  box-shadow: var(--glow-blue);
+}
+
+.shadow-purple-glow {
+  box-shadow: var(--glow-purple);
+}
+
+.shadow-green-glow {
+  box-shadow: var(--glow-green);
+}
+
+.shadow-pink-glow {
+  box-shadow: var(--glow-pink);
+}

@@ -1,0 +1,88 @@
+/**
+ * Responsive Design
+ * Mobile-first approach with breakpoints
+ */
+
+/* === Breakpoints === */
+/* Mobile: < 640px (default) */
+/* Tablet: >= 640px */
+/* Desktop: >= 1024px */
+/* Large: >= 1280px */
+
+/* === Mobile Optimizations === */
+@media (max-width: 639px) {
+  :root {
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+  }
+
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.25rem; }
+
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+
+  .glass-card {
+    padding: var(--spacing-md);
+  }
+
+  .glass-panel {
+    padding: var(--spacing-lg);
+  }
+}
+
+/* === Tablet === */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+/* === Desktop === */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* === Large Screens === */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1400px;
+  }
+}
+
+/* === Touch Device Optimizations === */
+@media (hover: none) and (pointer: coarse) {
+  .glass-btn,
+  .glass-card {
+    /* Larger touch targets */
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Remove hover effects on touch devices */
+  .glass-card:hover {
+    transform: none;
+  }
+}
+
+/* === Print Styles === */
+@media print {
+  #three-background {
+    display: none;
+  }
+
+  .glass-card {
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: none;
+  }
+}
+
